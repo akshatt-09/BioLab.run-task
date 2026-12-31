@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, browser-based FASTA sequence viewer showing sequence length and GC content.">
+  <title>Helix — FASTA Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Helix home"><span class="brand-mark">H</span><span>helix<span class="brand-muted">/viewer</span></span></a>
+    <span class="privacy"><span class="privacy-dot"></span> Files stay on your device</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">SEQUENCE EXPLORER <span>·</span> FASTA</p>
+      <h1>Make sense of<br><span>your sequences.</span></h1>
+      <p class="lede">A quick first look at nucleotide FASTA files. Open a file locally to inspect each sequence's length and GC content.</p>
+    </section>
+
+    <section class="workspace" aria-labelledby="upload-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step">01 / OPEN A FILE</p>
+          <h2 id="upload-heading">Choose a FASTA file</h2>
+        </div>
+        <span class="format-tag">.FA .FASTA .FNA</span>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input id="file-input" type="file" accept=".fa,.fasta,.fna,.fas,.ffn,.frn,.txt,text/plain">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span class="drop-title">Drop your file here</span>
+        <span class="drop-subtitle">or <span class="browse">browse files</span> on your device</span>
+        <span class="drop-foot">FASTA text files · Processed locally in this browser</span>
+      </label>
+
+      <div id="status" class="status" role="status" aria-live="polite">No file selected yet.</div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </section>
+
+    <section id="results" class="results" hidden aria-labelledby="results-heading">
+      <div class="results-head">
+        <div>
+          <p class="step">02 / FILE SUMMARY</p>
+          <h2 id="results-heading">Sequence overview</h2>
+          <p id="file-name" class="file-name"></p>
+        </div>
+        <button id="clear-button" class="text-button" type="button">Clear file <span aria-hidden="true">×</span></button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="metric"><span class="metric-label">SEQUENCES</span><strong id="sequence-count">0</strong><span class="metric-note">Records found</span></article>
+        <article class="metric"><span class="metric-label">TOTAL BASES</span><strong id="total-bases">0</strong><span class="metric-note">Across all sequences</span></article>
+        <article class="metric"><span class="metric-label">AVERAGE GC</span><strong id="average-gc">—</strong><span class="metric-note">Length-weighted</span></article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">SEQUENCE / DESCRIPTION</th><th scope="col">LENGTH (bp)</th><th scope="col">GC CONTENT</th></tr></thead>
+          <tbody id="sequence-rows"></tbody>
+        </table>
+      </div>
+      <p class="footnote">GC content = (G + C) ÷ sequence length × 100. Ambiguous IUPAC bases are included in the length, but only G and C count toward GC.</p>
+    </section>
+
+    <footer class="footer">
+      <span>HELIX / FASTA QUICK VIEW</span>
+      <span>Built for local, private file inspection</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
